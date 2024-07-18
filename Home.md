@@ -146,31 +146,31 @@ Nuestro frontend permite a los usuarios interactuar con el índice invertido y r
     
       Al ingresar a la interfaz gráfica, se puede observar que la pantalla inicial cuenta con varios campos importantes. Estos incluyen un campo para ingresar la consulta textual que se desea buscar, una opción para seleccionar el Top K resultados, y un selector para elegir la técnica de indexación (Manual o PostgreSQL). Además, el usuario puede especificar la cantidad de datos sobre los cuales desea realizar la búsqueda, con opciones de 1000, 5000, 10000, 15000, o Todos.
 
-    ![Pantalla de Inicio](images/6.png)
+    ![image](https://github.com/user-attachments/assets/c5cf930f-54d3-4318-af9b-cd9813b6ca8e)
 
     - Resultados de Búsqueda:
      
      Como se puede observar en la imagen a continuación, estamos buscando una canción que contenga la palabra "Hola", utilizando la técnica "Manual", con un Top K de 25 y una cantidad de datos de 1000.
-    ![Pantalla de Inicio](images/5.png)
+    ![image](https://github.com/user-attachments/assets/a728d96f-3a84-4c68-816f-d84b05b7fff2)
 
      Hemos encontrado una coincidencia para la consulta realizada con la palabra "Hola". La canción encontrada se llama "Me Enamoré" del artista "Jhay Wheeler", como se puede observar en la imagen a continuación.
 
-    ![Pantalla de Inicio](images/4.png)
+    ![image](https://github.com/user-attachments/assets/eb3fcfce-35a0-488d-aabd-f63cee8a6d25)
      En la siguiente imagen, podemos ver que el tiempo de ejecución de esta consulta fue de "898.0598 ms".
 
-    ![Pantalla de Inicio](images/3.png)
+    ![image](https://github.com/user-attachments/assets/f2dbc035-406d-4f2c-9615-424409bee125)
      Por último, en la última imagen podemos confirmar que la letra de la canción "Me Enamoré" del artista Jhay Wheeler efectivamente contiene la palabra "Hola", tal y como se buscó.
 
-    ![Pantalla de Inicio](images/2.png)
+    ![image](https://github.com/user-attachments/assets/5a24bb1f-e53f-45d2-a77d-1b565c2c42fd)
 
 ### 2) Análisis comparativo visual con otras implementaciones
 #### MyIndex Vs PostgreSQL:
 - My Index:
 Como podemos observar, al implementar la tecnica Manual (MyIndex) el tiempo de ejecución para procesar la consulta "Hola" fue de "898.0598 ms".
-    ![Pantalla de Inicio](images/5.png)
-    ![Pantalla de Inicio](images/4.png)
-    ![Pantalla de Inicio](images/3.png)
-    ![Pantalla de Inicio](images/2.png)
+    ![image](https://github.com/user-attachments/assets/9ab8f430-92e3-4ea0-ae42-ae37459586c7)
+    ![image](https://github.com/user-attachments/assets/3a1d4157-dc6b-4712-87f6-81cdbb435b29)
+    ![image](https://github.com/user-attachments/assets/8eeec0af-72b9-4deb-a97a-0a115fb93dec)
+    ![image](https://github.com/user-attachments/assets/90810f5e-7d90-4219-a42e-6b8cf75e8146)
 
 
 
@@ -178,7 +178,7 @@ Como podemos observar, al implementar la tecnica Manual (MyIndex) el tiempo de e
 
 ### PostgreSQL
 #### Grafica Obtenida:
-![Pantalla de Inicio](images/1.png)
+![image](https://github.com/user-attachments/assets/f1ea7356-6d67-4df0-a0a1-beb35b144dce)
 
 
 Basado en los resultados de la experimentación con PostgreSQL para la búsqueda del término "Toxica" en diferentes tamaños de bases de datos (1000, 5000, 10000, 15000 registros y todos los registros disponibles), podemos obtener las siguientes conclusiones:
