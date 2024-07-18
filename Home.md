@@ -16,15 +16,19 @@
 
 ## Introducción
 
-### Objetivo del Proyecto
-El objetivo principal de esta primera parte del proyecto es construir un sistema de búsqueda y recuperación de información eficiente y efectivo utilizando un índice invertido para documentos de texto. Este índice invertido permitirá realizar búsquedas rápidas y precisas sobre una colección de datos textuales de gran tamaño. La construcción del índice incluye el preprocesamiento de datos, la tokenización, el filtrado de stopwords, y la reducción de palabras mediante stemming. Al culminar esta primera fase con éxito, se establecerá una base sólida para la segunda parte del proyecto, que se enfocará en la implementación de una estructura multidimensional para la búsqueda eficiente de imágenes y audio, optimizando así un sistema de recomendación integral.
+### Objetivo del proyecto
+El objetivo de este proyecto es desarrollar un sistema eficiente de indexación y búsqueda que permita manejar grandes volúmenes de datos. Esto se logrará mediante la implementación de un índice invertido y un índice multidimensional, optimizando tanto la construcción como la ejecución de consultas.
 
-### Descripción del dominio de datos y la importancia de aplicar indexación.
+### Descripción del dominio de datos y la importancia de aplicar indexación
 El dominio de datos utilizado en este proyecto consiste en un conjunto de canciones de Spotify, que incluye información tanto textual como no textual. Los campos textuales incluyen el nombre de la pista, el artista, las letras, el nombre del álbum, el nombre de la lista de reproducción, el género, el subgénero y el idioma. Los campos no textuales incluyen métricas como la popularidad de la pista, el ID del álbum, la fecha de lanzamiento del álbum, el ID de la lista de reproducción, así como características de audio como la capacidad de baile, la energía, la clave, la sonoridad, el modo, la habla, la acústica, la instrumentalidad, la vivacidad, la valencia, el tempo y la duración en milisegundos.
 
 La indexación es crucial en este contexto debido a la gran cantidad de datos textuales y la necesidad de realizar búsquedas eficientes y precisas. Sin un índice adecuado, buscar información relevante en un gran volumen de datos sería extremadamente lento y poco práctico. El uso de un índice invertido permite acceder rápidamente a los documentos que contienen los términos de consulta, mejorando significativamente el rendimiento de las búsquedas y proporcionando resultados más precisos. Además, la indexación nos ayuda a gestionar y consultar de manera eficiente los datos textuales, permitiendo realizar búsquedas precisas basadas en el campo "text", que es la concatenación de todos los campos textuales. Esto mejora la relevancia y precisión de los resultados de búsqueda al enfocarse en el contenido textual de las canciones.
 
-## Backend
+
+
+
+## Backend: Índice Invertido
+
 ### Preprocesamiento
 El preprocesamiento es una etapa clave en la construcción de nuestro índice invertido porque permite normalizar y limpiar los datos textuales, asegurando que el proceso de indexación sea eficiente y los resultados de búsqueda sean precisos y relevantes. Al transformar el texto en una forma más manejable y consistente, se mejora la capacidad del sistema para identificar y recuperar información pertinente. En este proyecto, se llevaron a cabo los siguientes pasos para nuestro preprocesamiento:
 
@@ -127,157 +131,61 @@ PostgreSQL
     ```
 
 
+
+## Backend: Índice Multidimensional
+
+### Técnica de indexación de las librerías utilizadas
+Describir las técnicas de indexación empleadas por las librerías utilizadas (por ejemplo, KD-Trees, R-Trees, etc.), incluyendo:
+- Estructura de datos subyacente.
+- Algoritmos de inserción, eliminación y actualización.
+
+### KNN Search y Range Search
+Explicar cómo se realizan las búsquedas de K vecinos más cercanos (KNN) y las búsquedas por rango, si están soportadas, incluyendo:
+- Algoritmos utilizados.
+- Complejidad computacional.
+- Ejemplos de uso.
+
+### Análisis de la maldición de la dimensionalidad y cómo mitigarlo
+Analizar cómo la maldición de la dimensionalidad afecta el rendimiento y la precisión de las búsquedas, e incluir estrategias para mitigar estos efectos, como:
+- Reducción de dimensionalidad.
+- Uso de métricas de distancia más adecuadas.
+
 ## Frontend
 
+### Diseño de la GUI
+Describir el diseño de la interfaz gráfica de usuario (GUI), incluyendo:
+- Herramientas y frameworks utilizados.
+- Estructura de la interfaz.
+- Principales funcionalidades.
 
-### 1) Diseño de la GUI
-Nuestro frontend permite a los usuarios interactuar con el índice invertido y realizar búsquedas de manera sencilla y eficiente. A continuación, se describen los componentes principales de la GUI y su funcionamiento:
+### Mini-manual de usuario
+Incluir un manual breve que explique cómo utilizar la GUI, cubriendo:
+- Instalación y configuración.
+- Navegación y uso básico.
+- Funcionalidades avanzadas.
 
-- Mini-manual de usuario
+### Screenshots de la GUI
+Incluir capturas de pantalla que muestren las principales vistas y funcionalidades de la GUI.
 
-    - Ingreso de Consulta: El usuario puede ingresar una frase en lenguaje natural en el campo de búsqueda.
-    - Selección de Top-K Resultados: El usuario puede especificar cuántos documentos (Top K) desea recuperar.
-    - Ejecución de Búsqueda: Al presionar el botón de "Consultar"", el sistema procesa la consulta y muestra los resultados.
-    - Visualización de Resultados: Los resultados se presentan de manera amigable, indicando el tiempo de procesamiento de la consulta.
-    - Selección del Método de Indexación: El usuario puede elegir entre nuestra propia implementación del índice invertido o el uso de bases de datos PostgreSQL para realizar la búsqueda.
-
-- Screenshots de la GUI
-    - Pantalla de Inicio:
-    
-      Al ingresar a la interfaz gráfica, se puede observar que la pantalla inicial cuenta con varios campos importantes. Estos incluyen un campo para ingresar la consulta textual que se desea buscar, una opción para seleccionar el Top K resultados, y un selector para elegir la técnica de indexación (Manual o PostgreSQL). Además, el usuario puede especificar la cantidad de datos sobre los cuales desea realizar la búsqueda, con opciones de 1000, 5000, 10000, 15000, o Todos.
-
-    ![image](https://github.com/user-attachments/assets/c5cf930f-54d3-4318-af9b-cd9813b6ca8e)
-
-    - Resultados de Búsqueda:
-     
-     Como se puede observar en la imagen a continuación, estamos buscando una canción que contenga la palabra "Hola", utilizando la técnica "Manual", con un Top K de 25 y una cantidad de datos de 1000.
-    ![image](https://github.com/user-attachments/assets/a728d96f-3a84-4c68-816f-d84b05b7fff2)
-
-     Hemos encontrado una coincidencia para la consulta realizada con la palabra "Hola". La canción encontrada se llama "Me Enamoré" del artista "Jhay Wheeler", como se puede observar en la imagen a continuación.
-
-    ![image](https://github.com/user-attachments/assets/eb3fcfce-35a0-488d-aabd-f63cee8a6d25)
-     En la siguiente imagen, podemos ver que el tiempo de ejecución de esta consulta fue de "898.0598 ms".
-
-    ![image](https://github.com/user-attachments/assets/f2dbc035-406d-4f2c-9615-424409bee125)
-     Por último, en la última imagen podemos confirmar que la letra de la canción "Me Enamoré" del artista Jhay Wheeler efectivamente contiene la palabra "Hola", tal y como se buscó.
-
-    ![image](https://github.com/user-attachments/assets/5a24bb1f-e53f-45d2-a77d-1b565c2c42fd)
-
-### 2) Análisis comparativo visual con otras implementaciones
-#### MyIndex Vs PostgreSQL:
-- My Index:
-Como podemos observar, al implementar la tecnica Manual (MyIndex) el tiempo de ejecución para procesar la consulta "Hola" fue de "898.0598 ms".
-    ![image](https://github.com/user-attachments/assets/9ab8f430-92e3-4ea0-ae42-ae37459586c7)
-    ![image](https://github.com/user-attachments/assets/3a1d4157-dc6b-4712-87f6-81cdbb435b29)
-    ![image](https://github.com/user-attachments/assets/8eeec0af-72b9-4deb-a97a-0a115fb93dec)
-    ![image](https://github.com/user-attachments/assets/90810f5e-7d90-4219-a42e-6b8cf75e8146)
-
-
+### Análisis comparativo visual con otras implementaciones
+Realizar un análisis visual comparativo con otras implementaciones similares, destacando:
+- Diferencias en diseño y usabilidad.
+- Ventajas y desventajas de cada enfoque.
 
 ## Experimentación
 
-### PostgreSQL
-#### Grafica Obtenida:
-![image](https://github.com/user-attachments/assets/f1ea7356-6d67-4df0-a0a1-beb35b144dce)
+### Tablas y gráficos de los resultados experimentales
+Presentar los resultados de las pruebas experimentales en forma de tablas y gráficos, incluyendo:
+- Rendimiento de las búsquedas.
+- Precisión y recall.
+- Uso de recursos (memoria, tiempo de procesamiento).
 
+### Análisis y discusión
+Discutir los resultados obtenidos, analizando:
+- Factores que influyen en el rendimiento y precisión.
+- Comparación con resultados esperados o benchmarks.
+- Posibles mejoras y trabajos futuros.
 
-Basado en los resultados de la experimentación con PostgreSQL para la búsqueda del término "Toxica" en diferentes tamaños de bases de datos (1000, 5000, 10000, 15000 registros y todos los registros disponibles), podemos obtener las siguientes conclusiones:
+---
 
-Rendimiento Consistente: En general, los tiempos de ejecución se mantienen relativamente estables a medida que aumenta el tamaño de la base de datos. Esto sugiere que PostgreSQL maneja eficientemente las consultas de búsqueda de texto completo utilizando índices GIN y funciones de similitud como ts_rank_cd.
-
-Escalabilidad: El sistema muestra una buena escalabilidad, ya que no se observa un aumento significativo en el tiempo de ejecución a medida que se añaden más registros. Esto es una ventaja cuando se trata de manejar grandes volúmenes de datos y proporciona una experiencia de usuario consistente independientemente del tamaño de la base de datos.
-
-Optimización de Consultas: La utilización de índices GIN en la columna tsvector_col y la aplicación de la función to_tsvector para procesar los textos parecen ser efectivas para optimizar las consultas de búsqueda. Esto se refleja en los tiempos de ejecución relativamente bajos incluso para bases de datos más grandes.
-
-Consultas Repetidas: Cuando ejecutas la misma consulta varias veces, PostgreSQL puede aprovechar la caché para devolver resultados más rápidamente en las ejecuciones posteriores. Esto puede hacer que los tiempos de respuesta aparenten ser más rápidos de lo que serían en condiciones de caché vacía.
-
-## Conclusiones
-
-En resumen para la experimentacion con PostgreSQL, los resultados indican que es una opción robusta para implementar sistemas de recuperación de información basados en texto, proporcionando buen rendimiento y escalabilidad. Sin embargo, siempre es importante monitorear y ajustar según las cargas de trabajo y requisitos específicos del proyecto para garantizar un rendimiento óptimo a largo plazo.
-
-
-
-### MyIndex VS PostgreSQL
-![Pantalla de Inicio](images/graficaaaaa.jpg)
-Inicialmente, ambas técnicas tienen tiempos de ejecución similares. Sin embargo, a medida que aumenta la cantidad de datos, la técnica del Índice Invertido que hemos implementado empieza a mostrar una mejora significativa en comparación con PostgreSQL, especialmente en rangos de datos entre 1000 y 10,000. En este intervalo, se observa una clara ventaja en los tiempos de nuestro Índice Invertido. Aunque al final los tiempos totales van parecidas o muy cercanos entre sí, podemos concluir que el Índice Invertido es más eficiente en conjuntos de datos relativamente grandes. No obstante, cuando la cantidad de datos sigue creciendo, nuestro índice muestra un aumento y llega a un pico en los tiempos de ejecución alrededor de los 15,000 datos. Finalmente, al llegar a cantidades de datos aún mayores, como el "TOTAL" mostrado en la gráfica, los tiempos de ejecución del Índice Invertido se regulan y vuelven a disminuir, demostrando una mejora en comparación con el pico observado anteriormente y presentando inclusive en ese momento en el que se tiende al "TOTAL" de datos, un mejor tiempo en comparación al de PostgreSQL.
-
-
-## Pasos para ejecutar el proyecto:
-
-Sigue estos pasos para configurar y ejecutar correctamente el proyecto.
-
-### 1. Preparación inicial
-
-#### 1.1. Clona el repositorio
-
-Primero, clona el repositorio desde GitHub:
-
-```
-git clone https://github.com/Sandovl0593/InformationRetrieval.git
-cd InformationRetrieval
-```
-### 2. Configuración del entorno virtual y dependencias
-#### 2.1. Crea un entorno virtual
-Crea un entorno virtual para aislar las dependencias del proyecto:
-```
-python -m venv venv
-```
-#### 2.2. Activa el entorno virtual
-En Windows, activa el entorno virtual con:
-
-```
-venv\Scripts\activate
-```
-
-En macOS/Linux, usa:
-
-```
-source venv/bin/activate
-```
-
-#### 2.3. Instala las dependencias
-Instala las dependencias necesarias desde el archivo "requirements.txt":
-
-```
-pip install -r requirements.txt
-```
-
-### 3. Descarga y preparación del dataset
-
-#### 3.1. Descarga el dataset desde Kaggle
-
-Descarga el dataset [spotify_songs.csv](https://www.kaggle.com/datasets/imuhammad/audio-features-and-lyrics-of-spotify-songs?select=spotify_songs.csv) de la plataforma Kaggle.
-
-
-Asegúrate de colocar el archivo descargado spotify_songs.csv en la carpeta "dataset" de tu proyecto.
-
-### 4. Ejecución de scripts de preparación de datos
-#### 4.1. Ejecuta el script de preprocesamiento de texto
-Primero, ejecuta el script textpreprocessor.py en la carpeta dataset para procesar los datos:
-
-```
-python dataset/textpreprocessor.py
-```
-#### 4.2. Ejecuta el script principal para generar archivos reducidos
-Luego, ejecuta el script text.py en la carpeta dataset para generar archivos reducidos:
-
-```
-python dataset/text.py
-```
-### 5. Iniciar el servidor Flask
-#### 5.1. Configura el entorno Flask
-Asegúrate de que el archivo .flaskenv tenga las siguientes líneas:
-
-```
-FLASK_APP=server.py
-FLASK_DEBUG=1
-```
-
-#### 5.2. Ejecuta el servidor Flask
-Finalmente, inicia el servidor Flask ejecutando el siguiente comando:
-
-```
-flask run
-```
-
-Esto iniciará el servidor correctamente y te proporcionará el enlace donde podrás acceder e interactuar con el proyecto.
+Este README ofrece una guía clara y completa para entender el proyecto, sus objetivos, implementación y resultados. Asegúrate de rellenar cada sección con la información específica de tu proyecto.
