@@ -280,7 +280,7 @@ def lsh_range_search(query_vector, lsh_index, random_vectors, radius):
 ```
 ## Frontend
 
-### Diseño de la GUI
+### Diseño de la GUI:
 Describir el diseño de la interfaz gráfica de usuario (GUI), incluyendo:
 - Herramientas y frameworks utilizados.
 - Estructura de la interfaz.
@@ -326,7 +326,7 @@ flask run
 
 Esto iniciará el servidor correctamente y te proporcionará el enlace donde podrás acceder e interactuar con el proyecto.
 
-### Diseño de la GUI
+### Diseño de la GUI - Primera Parte:
 Nuestro frontend permite a los usuarios interactuar con el índice invertido y realizar búsquedas de manera sencilla y eficiente. A continuación, se describen los componentes principales de la GUI y su funcionamiento:
 
 - Mini-manual de usuario
@@ -337,7 +337,7 @@ Nuestro frontend permite a los usuarios interactuar con el índice invertido y r
     - Visualización de Resultados: Los resultados se presentan de manera amigable, indicando el tiempo de procesamiento de la consulta.
     - Selección del Método de Indexación: El usuario puede elegir entre nuestra propia implementación del índice invertido o el uso de bases de datos PostgreSQL para realizar la búsqueda.
 
-- Screenshots de la GUI
+- Screenshots de la GUI - Parte 1:
     - Pantalla de Inicio:
     
       Al ingresar a la interfaz gráfica, se puede observar que la pantalla inicial cuenta con varios campos importantes. Estos incluyen un campo para ingresar la consulta textual que se desea buscar, una opción para seleccionar el Top K resultados, y un selector para elegir la técnica de indexación (Manual o PostgreSQL). Además, el usuario puede especificar la cantidad de datos sobre los cuales desea realizar la búsqueda, con opciones de 1000, 5000, 10000, 15000, o Todos.
@@ -359,6 +359,22 @@ Nuestro frontend permite a los usuarios interactuar con el índice invertido y r
 
     ![image](https://github.com/user-attachments/assets/88213df6-434e-4fec-abd0-dfe2e94458d4)
 
+
+### Diseño de la GUI - Segunda Parte:
+
+En esta segunda fase del proyecto, hemos integrado funcionalidades que permiten tanto la búsqueda textual como la búsqueda mediante archivos de audio. Además, ofrecemos al usuario la posibilidad de elegir entre diferentes técnicas de búsqueda, proporcionando opciones para probar con distintas metodologías. Contando y habiendo implementado así las siguientes opciones habilitadas para que el usuario: KNN - Secuencial, KNN - RTree y KNN - HighD.
+
+**Screenshots de la GUI - Parte 2:**
+
+- Vista para Búsquedas Textuales:
+
+![busq_text](https://media.discordapp.net/attachments/952775750728155136/1263833025364492299/Imagen_de_WhatsApp_2024-07-19_a_las_05.14.00_2830becb.jpg?ex=669babba&is=669a5a3a&hm=c3db97f512e6629a143d7900298d3afe46298484beb6bbf92f6c6eb9a1d3f858&=&format=webp&width=860&height=417)
+
+- Vista para Búsquedas por Archivo de Audio:
+
+![busq_audio](https://media.discordapp.net/attachments/952775750728155136/1263834252223709345/Imagen_de_WhatsApp_2024-07-19_a_las_05.13.33_fb2d8495.jpg?ex=669bacde&is=669a5b5e&hm=0d840f8ed9dc75b4b98b6b6dddc137b60e8935835ef96a6ba66b97fb1aa35adc&=&format=webp&width=876&height=417)
+
+
 ### Análisis comparativo visual con otras implementaciones
 #### MyIndex Vs PostgreSQL:
 - My Index:
@@ -377,12 +393,8 @@ Presentar los resultados de las pruebas experimentales en forma de tablas y grá
 - Precisión y recall.
 - Uso de recursos (memoria, tiempo de procesamiento).
 
-### Análisis y discusión
+### Análisis y Discusión
 Discutir los resultados obtenidos, analizando:
 - Factores que influyen en el rendimiento y precisión.
 - Comparación con resultados esperados o benchmarks.
 - Posibles mejoras y trabajos futuros.
-
----
-
-Este README ofrece una guía clara y completa para entender el proyecto, sus objetivos, implementación y resultados. Asegúrate de rellenar cada sección con la información específica de tu proyecto.
