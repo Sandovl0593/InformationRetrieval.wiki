@@ -326,7 +326,7 @@ flask run
 
 Esto iniciará el servidor correctamente y te proporcionará el enlace donde podrás acceder e interactuar con el proyecto.
 
-### 1) Diseño de la GUI
+### Diseño de la GUI
 Nuestro frontend permite a los usuarios interactuar con el índice invertido y realizar búsquedas de manera sencilla y eficiente. A continuación, se describen los componentes principales de la GUI y su funcionamiento:
 
 - Mini-manual de usuario
@@ -342,31 +342,31 @@ Nuestro frontend permite a los usuarios interactuar con el índice invertido y r
     
       Al ingresar a la interfaz gráfica, se puede observar que la pantalla inicial cuenta con varios campos importantes. Estos incluyen un campo para ingresar la consulta textual que se desea buscar, una opción para seleccionar el Top K resultados, y un selector para elegir la técnica de indexación (Manual o PostgreSQL). Además, el usuario puede especificar la cantidad de datos sobre los cuales desea realizar la búsqueda, con opciones de 1000, 5000, 10000, 15000, o Todos.
 
-    ![Pantalla de Inicio](images/6.png)
+    ![image](https://github.com/user-attachments/assets/6a3c8e45-4c53-4e02-aed8-6fb65ed0bbd0)
 
     - Resultados de Búsqueda:
      
      Como se puede observar en la imagen a continuación, estamos buscando una canción que contenga la palabra "Hola", utilizando la técnica "Manual", con un Top K de 25 y una cantidad de datos de 1000.
-    ![Pantalla de Inicio](images/5.png)
+    ![image](https://github.com/user-attachments/assets/2a0533a1-ed8c-4b5b-93cc-0162c37f30fc)
 
      Hemos encontrado una coincidencia para la consulta realizada con la palabra "Hola". La canción encontrada se llama "Me Enamoré" del artista "Jhay Wheeler", como se puede observar en la imagen a continuación.
 
-    ![Pantalla de Inicio](images/4.png)
+    ![image](https://github.com/user-attachments/assets/dbcdc9ea-3458-4a83-a374-63d1f70e4d79)
      En la siguiente imagen, podemos ver que el tiempo de ejecución de esta consulta fue de "898.0598 ms".
 
-    ![Pantalla de Inicio](images/3.png)
+    ![image](https://github.com/user-attachments/assets/b538f6f5-f326-4531-adf3-db0aed52fbfe)
      Por último, en la última imagen podemos confirmar que la letra de la canción "Me Enamoré" del artista Jhay Wheeler efectivamente contiene la palabra "Hola", tal y como se buscó.
 
-    ![Pantalla de Inicio](images/2.png)
+    ![image](https://github.com/user-attachments/assets/88213df6-434e-4fec-abd0-dfe2e94458d4)
 
-### 2) Análisis comparativo visual con otras implementaciones
+### Análisis comparativo visual con otras implementaciones
 #### MyIndex Vs PostgreSQL:
 - My Index:
 Como podemos observar, al implementar la tecnica Manual (MyIndex) el tiempo de ejecución para procesar la consulta "Hola" fue de "898.0598 ms".
-    ![Pantalla de Inicio](images/5.png)
-    ![Pantalla de Inicio](images/4.png)
-    ![Pantalla de Inicio](images/3.png)
-    ![Pantalla de Inicio](images/2.png)
+    ![image](https://github.com/user-attachments/assets/4f356180-f43e-4db7-94a5-18f067a25a47)
+    ![image](https://github.com/user-attachments/assets/3b4e19f0-aa5f-4d97-b026-ee3a794f669a)
+    ![image](https://github.com/user-attachments/assets/e74bbadc-9ca9-4296-9252-df89a93f1f45)
+    ![image](https://github.com/user-attachments/assets/39041603-8943-44a1-ae8b-de43f39a1d09)
 
 
 ## Experimentación
