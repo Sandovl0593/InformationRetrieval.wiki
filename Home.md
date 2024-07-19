@@ -326,13 +326,48 @@ flask run
 
 Esto iniciará el servidor correctamente y te proporcionará el enlace donde podrás acceder e interactuar con el proyecto.
 
-### Screenshots de la GUI
-Incluir capturas de pantalla que muestren las principales vistas y funcionalidades de la GUI.
+### 1) Diseño de la GUI
+Nuestro frontend permite a los usuarios interactuar con el índice invertido y realizar búsquedas de manera sencilla y eficiente. A continuación, se describen los componentes principales de la GUI y su funcionamiento:
 
-### Análisis comparativo visual con otras implementaciones
-Realizar un análisis visual comparativo con otras implementaciones similares, destacando:
-- Diferencias en diseño y usabilidad.
-- Ventajas y desventajas de cada enfoque.
+- Mini-manual de usuario
+
+    - Ingreso de Consulta: El usuario puede ingresar una frase en lenguaje natural en el campo de búsqueda.
+    - Selección de Top-K Resultados: El usuario puede especificar cuántos documentos (Top K) desea recuperar.
+    - Ejecución de Búsqueda: Al presionar el botón de "Consultar"", el sistema procesa la consulta y muestra los resultados.
+    - Visualización de Resultados: Los resultados se presentan de manera amigable, indicando el tiempo de procesamiento de la consulta.
+    - Selección del Método de Indexación: El usuario puede elegir entre nuestra propia implementación del índice invertido o el uso de bases de datos PostgreSQL para realizar la búsqueda.
+
+- Screenshots de la GUI
+    - Pantalla de Inicio:
+    
+      Al ingresar a la interfaz gráfica, se puede observar que la pantalla inicial cuenta con varios campos importantes. Estos incluyen un campo para ingresar la consulta textual que se desea buscar, una opción para seleccionar el Top K resultados, y un selector para elegir la técnica de indexación (Manual o PostgreSQL). Además, el usuario puede especificar la cantidad de datos sobre los cuales desea realizar la búsqueda, con opciones de 1000, 5000, 10000, 15000, o Todos.
+
+    ![Pantalla de Inicio](images/6.png)
+
+    - Resultados de Búsqueda:
+     
+     Como se puede observar en la imagen a continuación, estamos buscando una canción que contenga la palabra "Hola", utilizando la técnica "Manual", con un Top K de 25 y una cantidad de datos de 1000.
+    ![Pantalla de Inicio](images/5.png)
+
+     Hemos encontrado una coincidencia para la consulta realizada con la palabra "Hola". La canción encontrada se llama "Me Enamoré" del artista "Jhay Wheeler", como se puede observar en la imagen a continuación.
+
+    ![Pantalla de Inicio](images/4.png)
+     En la siguiente imagen, podemos ver que el tiempo de ejecución de esta consulta fue de "898.0598 ms".
+
+    ![Pantalla de Inicio](images/3.png)
+     Por último, en la última imagen podemos confirmar que la letra de la canción "Me Enamoré" del artista Jhay Wheeler efectivamente contiene la palabra "Hola", tal y como se buscó.
+
+    ![Pantalla de Inicio](images/2.png)
+
+### 2) Análisis comparativo visual con otras implementaciones
+#### MyIndex Vs PostgreSQL:
+- My Index:
+Como podemos observar, al implementar la tecnica Manual (MyIndex) el tiempo de ejecución para procesar la consulta "Hola" fue de "898.0598 ms".
+    ![Pantalla de Inicio](images/5.png)
+    ![Pantalla de Inicio](images/4.png)
+    ![Pantalla de Inicio](images/3.png)
+    ![Pantalla de Inicio](images/2.png)
+
 
 ## Experimentación
 
