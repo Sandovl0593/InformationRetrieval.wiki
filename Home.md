@@ -151,10 +151,21 @@ def knn_lineal_search(query_vector, data, K):
 ```
 
 La búsqueda por rango encuentra todos los puntos dentro de un radio específico alrededor del vector de consulta.
--Inicialización: Se crea una lista para almacenar los resultados.
--Cálculo de Distancia: Se calcula la distancia euclidiana y se verifica si está dentro del radio especificado.
--Ordenamiento: Opcionalmente, los resultados se ordenan por distancia.
-![image](https://github.com/user-attachments/assets/e7e0ff74-011d-4814-9084-f48949fb3107)
+- Inicialización: Se crea una lista para almacenar los resultados.
+- Cálculo de Distancia: Se calcula la distancia euclidiana y se verifica si está dentro del radio especificado.
+- Ordenamiento: Opcionalmente, los resultados se ordenan por distancia.
+```python
+def range_lineal_search(query_vector, data, radius, sort_results=True):
+    results = []
+    for index, row in data.iterrows():
+        distance = euclidean_distance(query_vector, row['MFCC_Vector'])
+        if distance <= radius:
+            results.append((distance, row))
+    # Ordenar los resultados por distancia si sort_results es True
+    if sort_results:
+        results.sort(key=lambda x: x[0])
+    return results
+```
 
 
 ### Análisis de la maldición de la dimensionalidad y cómo mitigarlo
