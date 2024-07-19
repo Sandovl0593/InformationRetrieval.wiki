@@ -286,11 +286,45 @@ Describir el diseño de la interfaz gráfica de usuario (GUI), incluyendo:
 - Estructura de la interfaz.
 - Principales funcionalidades.
 
-### Mini-manual de usuario
-Incluir un manual breve que explique cómo utilizar la GUI, cubriendo:
-- Instalación y configuración.
-- Navegación y uso básico.
-- Funcionalidades avanzadas.
+### Pasos para ejecutar el proyecto:
+
+Sigue estos pasos para configurar y ejecutar correctamente el proyecto.
+
+- Clona el repositorio:
+    
+```
+git clone https://github.com/Sandovl0593/InformationRetrieval.git
+cd InformationRetrieval
+```
+- Instala las dependencias:
+    
+    Instala las dependencias necesarias desde el archivo "requirements.txt".
+
+```python
+pip install -r requirements.txt
+```
+- Descarga el dataset desde Kaggle:
+    
+    Descarga el dataset [spotify_songs.csv](https://www.kaggle.com/datasets/imuhammad/audio-features-and-lyrics-of-spotify-songs?select=spotify_songs.csv) de la plataforma Kaggle. Asegúrate de colocar el archivo descargado spotify_songs.csv en la carpeta "dataset" de tu proyecto.
+
+- Ejecuta el script de preprocesamiento de texto:
+    
+```
+python dataset/textpreprocessor.py
+```
+- Ejecuta el script principal para generar archivos reducidos:
+
+```
+python dataset/text.py
+```
+
+- Iniciar el servidor Flask:
+
+```
+flask run
+```
+
+Esto iniciará el servidor correctamente y te proporcionará el enlace donde podrás acceder e interactuar con el proyecto.
 
 ### Screenshots de la GUI
 Incluir capturas de pantalla que muestren las principales vistas y funcionalidades de la GUI.
