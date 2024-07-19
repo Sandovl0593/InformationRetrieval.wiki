@@ -388,13 +388,40 @@ Como podemos observar, al implementar la tecnica Manual (MyIndex) el tiempo de e
 ## Experimentación
 
 ### Tablas y gráficos de los resultados experimentales
-Presentar los resultados de las pruebas experimentales en forma de tablas y gráficos, incluyendo:
-- Rendimiento de las búsquedas.
-- Precisión y recall.
-- Uso de recursos (memoria, tiempo de procesamiento).
 
-### Análisis y Discusión
-Discutir los resultados obtenidos, analizando:
-- Factores que influyen en el rendimiento y precisión.
-- Comparación con resultados esperados o benchmarks.
-- Posibles mejoras y trabajos futuros.
+**KNN - Secuencial:**
+
+![knn_sec](https://media.discordapp.net/attachments/952775750728155136/1263853426014556160/image.png?ex=669bbeba&is=669a6d3a&hm=26ef0c38f5a21f1e4609537141ddb303c063b4f37bf5e713e327ab22da87dfbd&=&format=webp&quality=lossless&width=550&height=340)
+
+- Interpretación: 
+
+La gráfica indica que el tiempo de búsqueda usando KNN con k=8 aumenta de forma lineal con el tamaño de la base de datos. Esto muestra que el tiempo es proporcional al número de canciones, sugiriendo que el algoritmo es predecible pero puede volverse menos eficiente con datasets grandes, lo que sugiere la necesidad de optimizaciones.
+
+**KNN - HighD:**
+
+![knn_highd](https://media.discordapp.net/attachments/952775750728155136/1263854674700927006/image.png?ex=669bbfe3&is=669a6e63&hm=db7d479638261cf05fd6e12362602a4298329dc3ac2ed3730b00525be6c1f991&=&format=webp&quality=lossless&width=677&height=417)
+
+- Interpretación:
+
+La gráfica muestra que a medida que aumenta el número de canciones en la base de datos, el tiempo requerido para realizar una búsqueda utilizando el algoritmo KNN-HighD con k=8 también incrementa. Esta tendencia lineal y ascendente indica que el algoritmo KNN-HighD, al operar en alta dimensión, presenta un tiempo de búsqueda proporcional al tamaño de la base de datos, reflejando una mayor complejidad computacional y tiempos de respuesta más largos a medida que se incrementa la cantidad de canciones. Además, por la experimentación realizada, se estableció el hash en 7 para evitar respuestas múltiples, garantizando así cero coincidencias y optimizando la precisión de las búsquedas.
+
+**Analisis comparativo respecto al KNN - Secuencial y el KNN - HighD:**
+
+En la comparación de tiempos de ejecución entre las implementaciones HighD y KNNSeq, considerando la conversión de audio MP3 a espectrograma de Mel y la extracción de características, HighD demuestra ser significativamente más eficiente. Para todas las cantidades de canciones probadas (2000, 4000, 6000, 8000, 10000 y 13000), HighD siempre presenta tiempos menores que KNNSeq. Además, a medida que aumenta el número de canciones, la diferencia en tiempo de ejecución entre ambas implementaciones se incrementa, evidenciando que HighD escala mejor con un mayor volumen de datos. Esto sugiere que HighD es una opción más adecuada para manejar grandes conjuntos de datos de audio.
+
+
+## Analisis y Discusión:
+
+Durante la experimentación con la implementación knnrtree, se enfrentaron diversos desafíos de hardware. Principalmente, Python arrojaba errores de memoria debido a la manera en que la librería rtree maneja los punteros. Otro factor que contribuyó a estos errores fue el tamaño considerable de los vectores de características, lo que impedía la creación exitosa del índice. La extracción de características se realizó utilizando espectrogramas de Mel, que proporcionan una representación detallada de la información de los audios pero incrementan los requerimientos de hardware significativamente.
+
+Estos desafíos de hardware se vieron exacerbados por la gran cantidad de datos procesados, lo que llevó a que el sistema no pudiera manejar eficientemente la creación del índice rtree.  Además, la complejidad de los vectores de características y los altos requisitos de memoria necesarios para almacenar y procesar estos datos provocaron frecuentes fallos de memoria, impidiendo la ejecución exitosa de los experimentos. 
+
+El uso de espectrogramas de Mel, aunque mejora la calidad de la información extraída de los audios, también requiere un sistema de hardware más robusto para gestionar el procesamiento de grandes volúmenes de datos. A pesar de varios intentos y ajustes, no se logró superar las limitaciones de hardware, lo que subraya la necesidad de contar con recursos más potentes para manejar eficientemente la extracción y el procesamiento de datos de audio a gran escala.
+
+## Conclusiones:
+
+Finalmente, como conclusión del proyecto, se puede afirmar que la primera parte fue exitosa y se lograron los objetivos propuestos. La implementación de HighD demostró ser eficiente en la conversión de audio MP3 a espectrograma de Mel y en la extracción de características, ofreciendo tiempos de ejecución significativamente mejores en comparación con KNNSeq. Esto evidencia que HighD es una opción viable y efectiva para manejar grandes conjuntos de datos de audio.
+
+Sin embargo, en la segunda parte del proyecto, se enfrentaron desafíos adicionales, principalmente relacionados con las limitaciones del hardware. La implementación de knnrtree encontró problemas de memoria debido a la forma en que la librería rtree maneja los punteros y al tamaño considerable de los vectores de características. Estos factores impidieron la creación exitosa del índice y subrayaron la necesidad de contar con un sistema de hardware más robusto para procesar grandes volúmenes de datos de manera eficiente.
+
+Para superar estas limitaciones, se propone explorar métodos alternativos para la extracción de características que puedan ofrecer una mejor relación entre la calidad de la información y los requisitos de hardware. Además, es esencial destacar la importancia de la experimentación cuando se trabaja con métodos ya implementados. Ajustar y experimentar con los parámetros específicos para cada conjunto de datos es crucial para optimizar los resultados y mejorar la precisión de los modelos.
