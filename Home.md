@@ -134,16 +134,19 @@ PostgreSQL
 
 ## Backend: Índice Multidimensional
 
-### Técnica de indexación de las librerías utilizadas
-Describir las técnicas de indexación empleadas por las librerías utilizadas (por ejemplo, KD-Trees, R-Trees, etc.), incluyendo:
-- Estructura de datos subyacente.
-- Algoritmos de inserción, eliminación y actualización.
+### KNN Secuencial
+La búsqueda KNN encuentra los K vecinos más cercanos a un vector de consulta. Utiliza una cola de prioridad para mantener los K elementos más cercanos.
+-Inicialización: Se utiliza una cola de prioridad para almacenar los elementos cercanos.
+-Cálculo de Distancia: Se calcula la distancia euclidiana entre el vector de consulta y cada punto de datos.
+-Gestión de la Cola: Se mantiene solo los K elementos más cercanos en la cola.
+![image](https://github.com/user-attachments/assets/94595df9-4814-425e-9456-8c93bc8dbd6c)
 
-### KNN Search y Range Search
-Explicar cómo se realizan las búsquedas de K vecinos más cercanos (KNN) y las búsquedas por rango, si están soportadas, incluyendo:
-- Algoritmos utilizados.
-- Complejidad computacional.
-- Ejemplos de uso.
+La búsqueda por rango encuentra todos los puntos dentro de un radio específico alrededor del vector de consulta.
+-Inicialización: Se crea una lista para almacenar los resultados.
+-Cálculo de Distancia: Se calcula la distancia euclidiana y se verifica si está dentro del radio especificado.
+-Ordenamiento: Opcionalmente, los resultados se ordenan por distancia.
+![image](https://github.com/user-attachments/assets/e7e0ff74-011d-4814-9084-f48949fb3107)
+
 
 ### Análisis de la maldición de la dimensionalidad y cómo mitigarlo
 Analizar cómo la maldición de la dimensionalidad afecta el rendimiento y la precisión de las búsquedas, e incluir estrategias para mitigar estos efectos, como:
