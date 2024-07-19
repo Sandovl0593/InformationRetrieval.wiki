@@ -136,10 +136,19 @@ PostgreSQL
 
 ### KNN Secuencial
 La búsqueda KNN encuentra los K vecinos más cercanos a un vector de consulta. Utiliza una cola de prioridad para mantener los K elementos más cercanos.
--Inicialización: Se utiliza una cola de prioridad para almacenar los elementos cercanos.
--Cálculo de Distancia: Se calcula la distancia euclidiana entre el vector de consulta y cada punto de datos.
--Gestión de la Cola: Se mantiene solo los K elementos más cercanos en la cola.
-![image](https://github.com/user-attachments/assets/94595df9-4814-425e-9456-8c93bc8dbd6c)
+- Inicialización: Se utiliza una cola de prioridad para almacenar los elementos cercanos.
+- Cálculo de Distancia: Se calcula la distancia euclidiana entre el vector de consulta y cada punto de datos.
+- Gestión de la Cola: Se mantiene solo los K elementos más cercanos en la cola.
+
+```python
+def knn_lineal_search(query_vector, data, K):
+    priority_queue = []
+    for index, row in data.iterrows():
+        distance = euclidean_distance(query_vector, row['MFCC_Vector'])
+        heappush(priority_queue, (-distance, (index, row)))  # Usar distancia negativa para heappop más cercano
+        if len(priority_queue) > K:
+            heappop(priority_queue)
+```
 
 La búsqueda por rango encuentra todos los puntos dentro de un radio específico alrededor del vector de consulta.
 -Inicialización: Se crea una lista para almacenar los resultados.
