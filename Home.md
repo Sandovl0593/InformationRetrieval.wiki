@@ -210,11 +210,64 @@ def range_rtree_search(query_vector, data, radius, sort_results=True):
             ) for result in results]
 ```
 
-### Análisis de la maldición de la dimensionalidad y cómo mitigarlo
-Analizar cómo la maldición de la dimensionalidad afecta el rendimiento y la precisión de las búsquedas, e incluir estrategias para mitigar estos efectos, como:
-- Reducción de dimensionalidad.
-- Uso de métricas de distancia más adecuadas.
+### Búsqueda LSH
+El Locality-Sensitive Hashing (LSH) es una técnica utilizada para la búsqueda aproximada en espacios de alta dimensión. LSH permite realizar búsquedas rápidas y eficientes al agrupar vectores similares en la misma "cesta" mediante funciones hash específicas. Esta técnica es especialmente útil en contextos donde la maldición de la dimensionalidad hace que las búsquedas exactas sean computacionalmente ineficientes.
 
+    1) Función Hash Basada en Proyecciones Aleatorias: La función hash basada en proyecciones aleatorias mapea vectores a valores hash en función de proyecciones aleatorias. Para cada vector, se calcula un hash basado en la comparación de productos punto con vectores aleatorios.
+    2) Crear el Índice LSH: El índice LSH organiza los vectores de datos en una estructura hash utilizando funciones hash basadas en proyecciones aleatorias. Este índice facilita la búsqueda rápida al agrupar vectores similares bajo el mismo valor hash.
+
+```python
+import numpy as np
+
+def create_lsh_index(data, num_hash_functions, vector_size):
+    random_vectors = [np.random.randn(vector_size) for _ in range(num_hash_functions)]
+    lsh_index = {}
+    
+    for index, row in data.iterrows():
+        mfcc_vector = row['MFCC_Vector']
+        hash_value = hash_function(mfcc_vector, random_vectors)
+        if hash_value not in lsh_index:
+            lsh_index[hash_value] = []
+        lsh_index[hash_value].append((index, mfcc_vector))
+    
+    return lsh_index, random_vectors
+```
+
+    3) Búsqueda KNN Usando LSH: La búsqueda KNN con LSH encuentra los K vecinos más cercanos utilizando el índice LSH. Se calcula el hash del vector de consulta y se busca en el "bucket" correspondiente. Si no se encuentran candidatos, se puede explorar hashes vecinos.
+
+```python
+def lsh_knn_search(query_vector, lsh_index, random_vectors, K):
+    query_hash = hash_function(query_vector, random_vectors)
+    candidate_vectors = lsh_index.get(query_hash, [])
+    
+    if len(candidate_vectors) == 0:
+        return []
+
+    distances = []
+    for index, vector in candidate_vectors:
+        distance = np.linalg.norm(query_vector - vector)
+        distances.append((distance, index))
+    
+    distances.sort()
+    return distances[:K]
+```
+
+    4) Búsqueda por Rango Usando LSH: La búsqueda por rango con LSH encuentra todos los vectores dentro de un radio específico alrededor del vector de consulta. Al igual que con la búsqueda KNN, se utiliza el índice LSH para acceder rápidamente a los vectores agrupados bajo el mismo hash.
+
+```python
+def lsh_range_search(query_vector, lsh_index, random_vectors, radius):
+    query_hash = hash_function(query_vector, random_vectors)
+    candidate_vectors = lsh_index.get(query_hash, [])
+    
+    results_within_radius = []
+    for index, vector in candidate_vectors:
+        distance = np.linalg.norm(query_vector - vector)
+        if distance <= radius:
+            results_within_radius.append((distance, index))
+    
+    return results_within_radius
+
+```
 ## Frontend
 
 ### Diseño de la GUI
