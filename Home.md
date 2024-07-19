@@ -167,6 +167,48 @@ def range_lineal_search(query_vector, data, radius, sort_results=True):
     return results
 ```
 
+### KNN-RTree
+El R-Tree es una estructura de datos multidimensional utilizada para almacenar y consultar objetos espaciales. En el contexto de la búsqueda KNN y búsqueda por rango, el R-Tree se utiliza para mejorar la eficiencia en la recuperación de puntos cercanos o dentro de un rango específico.
+
+- Inicialización del Índice: Se configura el índice R-Tree especificando la dimensión de los vectores.
+- Inserción de Datos: Se insertan los vectores de datos en el índice R-Tree.
+- Consulta KNN: Se utiliza el método nearest del índice para obtener los K vecinos más cercanos.
+
+```python
+def knn_rtree_search(query_vector, data, K):
+    p = rtree.index.Property()
+    p.dimension = query_vector.shape[0]
+    idx = rtree.index.Index(properties=p)
+    for index, row in data.iterrows():
+        idx.insert(index, row['MFCC_Vector'])
+    
+    neighbors = list(idx.nearest(query_vector, num_results=K))
+    return [(np.linalg.norm(
+                query_vector - data.loc[neighbor]['MFCC_Vector']
+            ), data.loc[neighbor]) for neighbor in neighbors]
+```
+
+La búsqueda por rango con R-Tree encuentra todos los puntos dentro de un radio específico alrededor del vector de consulta.
+- Inicialización del Índice: Similar a la búsqueda KNN, se configura el índice R-Tree con la dimensión adecuada.
+- Inserción de Datos: Los vectores de datos se insertan en el índice.
+- Consulta por Rango: Se utiliza el método intersection del índice para obtener los puntos dentro del radio especificado.
+
+```python
+def range_rtree_search(query_vector, data, radius, sort_results=True):
+    p = rtree.index.Property()
+    p.dimension = query_vector.shape[0]
+    idx = rtree.index.Index(properties=p)
+    for index, row in data.iterrows():
+        idx.insert(index, row['MFCC_Vector'])
+    
+    results = list(idx.intersection(query_vector, radius))
+    # Ordenar los resultados por distancia si sort_results es True
+    if sort_results:
+        results.sort(key=lambda x: np.linalg.norm(query_vector - data.loc[x]['MFCC_Vector']))
+
+    return [(np.linalg.norm(query_vector - data.loc[result]['MFCC_Vector']), data.loc[result]
+            ) for result in results]
+```
 
 ### Análisis de la maldición de la dimensionalidad y cómo mitigarlo
 Analizar cómo la maldición de la dimensionalidad afecta el rendimiento y la precisión de las búsquedas, e incluir estrategias para mitigar estos efectos, como:
