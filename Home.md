@@ -137,7 +137,7 @@ PostgreSQL
 ### Extracción de características
 La extracción de características en nuestro proyecto se lleva a cabo siguiendo un proceso detallado y meticuloso para asegurar la máxima precisión en la comparación de pistas musicales. Inicialmente, accedemos a un archivo CSV que contiene información crucial, como el nombre de la pista (track_name) y la URL de la vista previa del track (track_preview), entre otras columnas. Utilizando esta información, descargamos los archivos MP3 correspondientes. Estos archivos de audio se convierten en espectrogramas de Mel, cada uno con 128 características distintivas. Los espectrogramas se guardan como imágenes PNG en una carpeta, con nombres en el formato audio_mel.png para mantener una organización clara.
 
-![image](https://github.com/user-attachments/assets/4f356180-f43e-4db7-94a5-18f067a25a47) 
+![I Do (feat  SZA)_mel](https://github.com/user-attachments/assets/21e0b705-b562-4670-bedf-58561791c0b7) 
 
 
 Una vez que tenemos los espectrogramas en PNG, procedemos a obtener los vectores característicos. Leemos cada imagen PNG, la procesamos y aplicamos una reducción de dimensionalidad utilizando PCA (Análisis de Componentes Principales) con una varianza de 0.95. Esta etapa es crítica, ya que nos permite conservar la mayor parte de la información relevante, asegurando que las características musicales esenciales se mantengan intactas para comparaciones precisas. El uso de PCA de scikit-learn nos ayuda a reducir el ruido y concentrar la información en menos dimensiones. Finalmente, los vectores característicos resultantes se aplanan y se guardan en un archivo CSV. Este archivo contiene más de 1000 columnas, donde cada fila representa un vector característico de una pista, junto con el nombre del archivo de audio correspondiente (audio_track). Este proceso meticuloso asegura que las comparaciones musicales sean eficientes y precisas, destacando las similitudes entre las pistas de manera efectiva.
@@ -179,43 +179,110 @@ def range_lineal_search(query_vector, data, radius, sort_results=True):
 El R-Tree es una estructura de datos multidimensional utilizada para almacenar y consultar objetos espaciales. En el contexto de la búsqueda KNN y búsqueda por rango, el R-Tree se utiliza para mejorar la eficiencia en la recuperación de puntos cercanos o dentro de un rango específico.
 
 - Inicialización del Índice: Se configura el índice R-Tree especificando la dimensión de los vectores.
-- Inserción de Datos: Se insertan los vectores de datos en el índice R-Tree.
+- Construcción del índice: Se insertan los vectores de datos como tuplas en el índice R-Tree, con los bounding box correctamente limitado.
 - Consulta KNN: Se utiliza el método nearest del índice para obtener los K vecinos más cercanos.
 
 ```python
-def knn_rtree_search(query_vector, data, K):
-    p = rtree.index.Property()
-    p.dimension = query_vector.shape[0]
-    idx = rtree.index.Index(properties=p)
-    for index, row in data.iterrows():
-        idx.insert(index, row['MFCC_Vector'])
-    
-    neighbors = list(idx.nearest(query_vector, num_results=K))
-    return [(np.linalg.norm(
-                query_vector - data.loc[neighbor]['MFCC_Vector']
-            ), data.loc[neighbor]) for neighbor in neighbors]
+class RtreeKNN:
+    def __init__(self, data, index_name, dimension, m = 1):
+
+        p = index.Property()
+        p.dimension = dimension
+        p.dat_extension = 'data'
+        p.idx_extension = 'index'
+        p.buffering_capacity = m
+
+        data_file = f'{index_name}.data'
+        index_file = f'{index_name}.index'
+        if os.path.exists(data_file):
+            os.remove(data_file)
+            print(f"Removed existing data file: {data_file}")
+        if os.path.exists(index_file):
+            os.remove(index_file)
+            print(f"Removed existing index file: {index_file}")
+
+        self.idx = index.Index(index_name, properties=p)
+
+        if data is not None:
+            self.data = data
+            self._build_index()
+
+    def _build_index(self):
+        for i in range(len(self.data)):
+            point = tuple(self.data.iloc[i])
+            boundingBox = point + point
+            self.idx.insert(i, boundingBox)
+
+    def knn_search(self, query_vector, K):
+        query_point = tuple(query_vector)
+        bounding_box = query_point + query_point
+        neighbors = list(self.idx.nearest(bounding_box, K, objects=True))
+
+        def euclidean_distance(point1, point2):
+            return np.sqrt(np.sum((np.array(point1) - np.array(point2)) ** 2))
+
+        result = []
+        for neighbor in neighbors:
+            point = tuple(self.data.iloc[neighbor.id])
+            distance = euclidean_distance(query_point, point)
+            result.append((neighbor.id, distance))
+
+        return result
 ```
 
 La búsqueda por rango con R-Tree encuentra todos los puntos dentro de un radio específico alrededor del vector de consulta.
-- Inicialización del Índice: Similar a la búsqueda KNN, se configura el índice R-Tree con la dimensión adecuada.
-- Inserción de Datos: Los vectores de datos se insertan en el índice.
+- Inicialización del Índice: Se configura el índice R-Tree con la dimensión adecuada.
+ - Inserción de Datos: Los vectores de datos se insertan en el índice.
 - Consulta por Rango: Se utiliza el método intersection del índice para obtener los puntos dentro del radio especificado.
 
 ```python
-def range_rtree_search(query_vector, data, radius, sort_results=True):
-    p = rtree.index.Property()
-    p.dimension = query_vector.shape[0]
-    idx = rtree.index.Index(properties=p)
-    for index, row in data.iterrows():
-        idx.insert(index, row['MFCC_Vector'])
-    
-    results = list(idx.intersection(query_vector, radius))
-    # Ordenar los resultados por distancia si sort_results es True
-    if sort_results:
-        results.sort(key=lambda x: np.linalg.norm(query_vector - data.loc[x]['MFCC_Vector']))
+class RtreeRangeSearch:
+    def __init__(self, data, index_name, dimension, m=1):
+        p = index.Property()
+        p.dimension = dimension
+        p.dat_extension = 'data'
+        p.idx_extension = 'index'
+        p.buffering_capacity = m
+        
+        data_file = f'{index_name}.data'
+        index_file = f'{index_name}.index'
+        if os.path.exists(data_file):
+            os.remove(data_file)
+            print(f"Removed existing data file: {data_file}")
+        if os.path.exists(index_file):
+            os.remove(index_file)
+            print(f"Removed existing index file: {index_file}")
 
-    return [(np.linalg.norm(query_vector - data.loc[result]['MFCC_Vector']), data.loc[result]
-            ) for result in results]
+        self.idx = index.Index(index_name, properties=p)
+
+        if data is not None:
+            self.data = data
+            self._build_index()
+
+    def _build_index(self):
+        for i in range(len(self.data)):
+            point = tuple(self.data.iloc[i])
+            boundingBox = point + point
+            self.idx.insert(i, boundingBox)
+
+    def range_search(self, query_vector, radius):
+        query_point = tuple(query_vector)
+        bounding_box = (
+            query_point[0] - radius, query_point[1] - radius, 
+            query_point[0] + radius, query_point[1] + radius
+        )
+        neighbors = list(self.idx.intersection(bounding_box, objects=True))
+
+        def euclidean_distance(point1, point2):
+            return np.sqrt(np.sum((np.array(point1) - np.array(point2)) ** 2))
+
+        result = []
+        for neighbor in neighbors:
+            point = tuple(self.data.iloc[neighbor.id])
+            distance = euclidean_distance(query_point, point)
+            result.append((neighbor.id, distance))
+
+        return result
 ```
 
 ### Búsqueda LSH
