@@ -134,6 +134,14 @@ PostgreSQL
 
 ## Backend: Índice Multidimensional
 
+### Extracción de características
+La extracción de características en nuestro proyecto se lleva a cabo siguiendo un proceso detallado y meticuloso para asegurar la máxima precisión en la comparación de pistas musicales. Inicialmente, accedemos a un archivo CSV que contiene información crucial, como el nombre de la pista (track_name) y la URL de la vista previa del track (track_preview), entre otras columnas. Utilizando esta información, descargamos los archivos MP3 correspondientes. Estos archivos de audio se convierten en espectrogramas de Mel, cada uno con 128 características distintivas. Los espectrogramas se guardan como imágenes PNG en una carpeta, con nombres en el formato audio_mel.png para mantener una organización clara.
+
+![image](https://github.com/user-attachments/assets/4f356180-f43e-4db7-94a5-18f067a25a47) 
+
+
+Una vez que tenemos los espectrogramas en PNG, procedemos a obtener los vectores característicos. Leemos cada imagen PNG, la procesamos y aplicamos una reducción de dimensionalidad utilizando PCA (Análisis de Componentes Principales) con una varianza de 0.95. Esta etapa es crítica, ya que nos permite conservar la mayor parte de la información relevante, asegurando que las características musicales esenciales se mantengan intactas para comparaciones precisas. El uso de PCA de scikit-learn nos ayuda a reducir el ruido y concentrar la información en menos dimensiones. Finalmente, los vectores característicos resultantes se aplanan y se guardan en un archivo CSV. Este archivo contiene más de 1000 columnas, donde cada fila representa un vector característico de una pista, junto con el nombre del archivo de audio correspondiente (audio_track). Este proceso meticuloso asegura que las comparaciones musicales sean eficientes y precisas, destacando las similitudes entre las pistas de manera efectiva.
+
 ### KNN Secuencial
 La búsqueda KNN encuentra los K vecinos más cercanos a un vector de consulta. Utiliza una cola de prioridad para mantener los K elementos más cercanos.
 - Inicialización: Se utiliza una cola de prioridad para almacenar los elementos cercanos.
