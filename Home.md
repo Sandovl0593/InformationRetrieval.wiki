@@ -466,7 +466,7 @@ Como podemos observar, al implementar la tecnica Manual (MyIndex) el tiempo de e
 
 **KNN - Secuencial:**
 
-![knn_sec](https://media.discordapp.net/attachments/952775750728155136/1263853426014556160/image.png?ex=669bbeba&is=669a6d3a&hm=26ef0c38f5a21f1e4609537141ddb303c063b4f37bf5e713e327ab22da87dfbd&=&format=webp&quality=lossless&width=550&height=340)
+![knn_sec](https://media.discordapp.net/attachments/996002132891271188/1264081816009310269/image.png?ex=669c936e&is=669b41ee&hm=7e0c5f03ffecdab0667a6676f29ca8f27b2e6ffca400250b09b3b5f3992fd2da&=&format=webp&quality=lossless&width=695&height=417)
 
 - Interpretación: 
 
@@ -474,15 +474,20 @@ La gráfica indica que el tiempo de búsqueda usando KNN con k=8 aumenta de form
 
 **KNN - HighD:**
 
-![knn_highd](https://media.discordapp.net/attachments/952775750728155136/1263854674700927006/image.png?ex=669bbfe3&is=669a6e63&hm=db7d479638261cf05fd6e12362602a4298329dc3ac2ed3730b00525be6c1f991&=&format=webp&quality=lossless&width=677&height=417)
+![knn_highd](https://media.discordapp.net/attachments/996002132891271188/1264082062877524080/image.png?ex=669c93a9&is=669b4229&hm=91fe9fe750c25bbb1986fa13b2fb938d79e4f10c5be5ceeb4b790b8bf77c0bec&=&format=webp&quality=lossless&width=695&height=417)
 
 - Interpretación:
 
 La gráfica muestra que a medida que aumenta el número de canciones en la base de datos, el tiempo requerido para realizar una búsqueda utilizando el algoritmo KNN-HighD con k=8 también incrementa. Esta tendencia lineal y ascendente indica que el algoritmo KNN-HighD, al operar en alta dimensión, presenta un tiempo de búsqueda proporcional al tamaño de la base de datos, reflejando una mayor complejidad computacional y tiempos de respuesta más largos a medida que se incrementa la cantidad de canciones. Además, por la experimentación realizada, se estableció el hash en 7 para evitar respuestas múltiples, garantizando así cero coincidencias y optimizando la precisión de las búsquedas.
 
-**Analisis comparativo respecto al KNN - Secuencial y el KNN - HighD:**
 
-En la comparación de tiempos de ejecución entre las implementaciones HighD y KNNSeq, considerando la conversión de audio MP3 a espectrograma de Mel y la extracción de características, HighD demuestra ser significativamente más eficiente. Para todas las cantidades de canciones probadas (2000, 4000, 6000, 8000, 10000 y 13000), HighD siempre presenta tiempos menores que KNNSeq. Además, a medida que aumenta el número de canciones, la diferencia en tiempo de ejecución entre ambas implementaciones se incrementa, evidenciando que HighD escala mejor con un mayor volumen de datos. Esto sugiere que HighD es una opción más adecuada para manejar grandes conjuntos de datos de audio.
+**KNN - Secuencial vs KNN - HighD:**
+
+![knnsecvshighd](https://media.discordapp.net/attachments/996002132891271188/1264082257363341375/image.png?ex=669c93d7&is=669b4257&hm=0d151616b517ba743084e564b9df789fd5191f42f227f359485377b3ecc2d52b&=&format=webp&quality=lossless&width=695&height=417)
+
+- Interpretación:
+
+En la comparación de tiempos de ejecución entre las implementaciones KNNSeq y HighD, considerando la conversión de audio MP3 a espectrograma de Mel y la extracción de características, HighD demuestra ser significativamente más eficiente. Para todas las cantidades de canciones probadas (2000, 4000, 6000, 8000, 10000 y 13000), HighD siempre presenta tiempos menores que KNNSeq. Además, a medida que aumenta el número de canciones, la diferencia en tiempo de ejecución entre ambas implementaciones se incrementa, evidenciando que HighD escala mejor con un mayor volumen de datos. Esto sugiere que HighD es una opción más adecuada para manejar grandes conjuntos de datos de audio.
 
 
 ## Analisis y Discusión:
